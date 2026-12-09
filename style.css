@@ -44,6 +44,7 @@ select {
   font-size: 1rem;
   padding: 0.4rem;
   min-width: 4.5rem;
+  min-height: 44px; /* big enough to tap */
 }
 
 /* Row feedback: colour AND a text mark, so it isn't colour-only */
@@ -58,6 +59,7 @@ button {
   flex: 1 1 auto;
   font-size: 1rem;
   padding: 0.75rem 1rem; /* big enough to tap */
+  min-height: 44px;
   border: 0;
   border-radius: 6px;
   background: #1f5fbf;

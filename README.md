@@ -1,5 +1,7 @@
 # Logic Truth-Table Quiz
 
+Test repo for The Mill + Claude Code workflow.
+
 A tiny static quiz: pick T or F for each row of a truth table, then check your answers.
 
 ## How to open it

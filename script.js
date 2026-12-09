@@ -5,7 +5,7 @@
 const formulas = [
   { text: "P ∧ Q",         vars: ["P", "Q"],      fn: (P, Q) => P && Q },
   { text: "P ∨ Q",         vars: ["P", "Q"],      fn: (P, Q) => P || Q },
-  { text: "¬P",            vars: ["P"],           fn: (P) => !P },
+  { text: "¬P ∧ Q",        vars: ["P", "Q"],      fn: (P, Q) => !P && Q },
   { text: "P → Q",         vars: ["P", "Q"],      fn: (P, Q) => !P || Q },   // implication
   { text: "P ↔ Q",         vars: ["P", "Q"],      fn: (P, Q) => P === Q },   // biconditional
   { text: "¬(P ∨ Q)",      vars: ["P", "Q"],      fn: (P, Q) => !(P || Q) },
@@ -20,7 +20,8 @@ const tbodyEl = document.getElementById("tbody");
 const scoreEl = document.getElementById("score");
 
 let current = -1;  // index of the formula being shown
-let rows = [];     // one entry per row: { values, expected, select, tr, mark }
+let rows = [];     // one entry per row: { values, expected, select, tr, mark, srStatus }
+let checked = false; // true once answers have been checked (so changes re-check)
 
 const label = (b) => (b ? "T" : "F");
 
@@ -40,6 +41,7 @@ function allRows(n) {
 
 // Show a formula and build its empty table
 function showFormula(index) {
+  checked = false; // new table, nothing checked yet
   current = index;
   const f = formulas[index];
   formulaEl.textContent = f.text;
@@ -82,35 +84,42 @@ function showFormula(index) {
       opt.textContent = text;
       select.appendChild(opt);
     });
+    // If the user changes an answer after checking, re-check so feedback isn't stale
+    select.addEventListener("change", () => { if (checked) checkAnswers(); });
     const mark = document.createElement("span"); // shows ✓ / ✗ after checking
     mark.setAttribute("aria-hidden", "true");
-    td.append(select, " ", mark);
+    // Hidden text for screen readers: "Correct", "Wrong" or "Not answered"
+    const srStatus = document.createElement("span");
+    srStatus.className = "visually-hidden";
+    td.append(select, " ", mark, srStatus);
     tr.appendChild(td);
     tbodyEl.appendChild(tr);
 
     // Compute the correct answer from the formula's function
-    return { values, expected: f.fn(...values), select, tr, mark };
+    return { values, expected: f.fn(...values), select, tr, mark, srStatus };
   });
 }
 
 // Mark every row and show the score
 function checkAnswers() {
+  checked = true;
   let correct = 0;
   let unanswered = 0;
   rows.forEach((r) => {
     const answer = r.select.value;
     r.tr.classList.remove("correct", "incorrect");
     r.mark.textContent = "";
-    r.select.removeAttribute("aria-invalid");
+    r.srStatus.textContent = "Not answered";
     if (answer === "") { unanswered++; return; }
     if (answer === label(r.expected)) {
       correct++;
       r.tr.classList.add("correct");
       r.mark.textContent = "✓";
+      r.srStatus.textContent = "Correct";
     } else {
       r.tr.classList.add("incorrect");
       r.mark.textContent = "✗";
-      r.select.setAttribute("aria-invalid", "true");
+      r.srStatus.textContent = "Wrong";
     }
   });
   scoreEl.textContent = "Score: " + correct + " / " + rows.length +
@@ -122,13 +131,9 @@ function reset() {
   showFormula(current);
 }
 
-// Pick a different formula (random, but never the same one twice in a row)
+// Go to the next formula in order, wrapping back to the first after the last
 function nextFormula() {
-  let next;
-  do {
-    next = Math.floor(Math.random() * formulas.length);
-  } while (next === current && formulas.length > 1);
-  showFormula(next);
+  showFormula((current + 1) % formulas.length);
 }
 
 document.getElementById("check").addEventListener("click", checkAnswers);
