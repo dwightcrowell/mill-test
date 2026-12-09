@@ -1,0 +1,80 @@
+/* Simple, readable styles; mobile-friendly. */
+body {
+  font-family: system-ui, sans-serif;
+  background: #f4f6f8;
+  color: #1c1c1c;
+  margin: 0;
+  line-height: 1.4;
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 { font-size: 1.5rem; }
+
+#formula {
+  font-size: 1.8rem;
+  text-align: center;
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin: 1rem 0;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  text-align: center;
+}
+
+th, td {
+  border: 1px solid #c5ccd3;
+  padding: 0.5rem;
+}
+
+th { background: #e6ebf0; }
+
+select {
+  font-size: 1rem;
+  padding: 0.4rem;
+  min-width: 4.5rem;
+}
+
+/* Row feedback: colour AND a text mark, so it isn't colour-only */
+tr.correct td { background: #d9f2de; }
+tr.incorrect td { background: #f8d9d9; }
+
+#score { font-weight: bold; font-size: 1.1rem; min-height: 1.5em; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+button {
+  flex: 1 1 auto;
+  font-size: 1rem;
+  padding: 0.75rem 1rem; /* big enough to tap */
+  border: 0;
+  border-radius: 6px;
+  background: #1f5fbf;
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { background: #174a95; }
+
+/* Clear focus outline for keyboard users */
+button:focus-visible, select:focus-visible {
+  outline: 3px solid #ff9800;
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
