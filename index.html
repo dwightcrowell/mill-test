@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logic Truth-Table Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Logic Truth-Table Quiz</h1>
+    <p class="intro">Fill in the result (T or F) of the formula for every row.</p>
+
+    <h2 id="formula" aria-live="polite">P ∧ Q</h2>
+
+    <!-- The table body is built by script.js -->
+    <div class="table-wrap">
+      <table id="table">
+        <caption class="visually-hidden">Truth table for the current formula</caption>
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <p id="score" role="status" aria-live="polite"></p>
+
+    <div class="buttons">
+      <button id="check" type="button">Check answers</button>
+      <button id="next" type="button">Next formula</button>
+      <button id="reset" type="button">Reset</button>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
